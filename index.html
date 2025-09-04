@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ألعاب جانكن</title>
+
+<!-- خط جميل -->
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: 
+    linear-gradient(135deg, #fff4b1, #ffe28f, #ffc875); /* تدرج من أصفر فاتح لميل للبرتقال */
+  margin: 0;
+  padding: 20px;
+  color: #4E4E4E;
+  line-height: 1.6;
+}
+body::before {
+  content: "";
+  position: fixed;
+  top:0; left:0; right:0; bottom:0;
+  background-image: url("https://cdn-icons-png.flaticon.com/512/833/833472.png"),
+                    url("https://cdn-icons-png.flaticon.com/512/833/833472.png"),
+                    url("https://cdn-icons-png.flaticon.com/512/1384/1384060.png");
+  background-repeat: repeat;
+  background-size: 100px;
+  opacity: 0.05;
+  z-index: 0;
+}
+* {
+  position: relative;
+  z-index: 1;
+}
+
+/* العنوان */
+h1 {
+  color: #d78c47;
+  text-align: center;
+  margin-bottom: 20px;
+  text-shadow: 0 2px 6px rgba(247, 192, 110, 0.3);
+}
+
+/* مربعات الإدخال */
+.input-group {
+  margin-bottom: 12px;
+}
+label {
+  font-weight: bold;
+  color: #e6872e;
+}
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  background-color: rgba(255,255,255,0.9);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+input:focus, select:focus {
+  outline: none;
+  border: 2px solid #ff9f43;
+  box-shadow: 0 0 8px #ff9f43;
+}
+
+/* الكروت (الفواتير) */
+.bill {
+  background: linear-gradient(135deg, #fff, #fcefe8);
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  border-left: 6px solid #ff9f43;
+  transition: transform 0.2s;
+}
+.bill:hover {
+  transform: scale(1.02);
+}
+
+/* الأزرار */
+button {
+  background: linear-gradient(90deg, #ff9f43, #ff6b6b);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: 0.3s;
+}
+button:hover {
+  background: linear-gradient(90deg, #ebab57, #ff9f43);
+  transform: translateY(-2px);
+}
+
+/* السجل */
+h2 {
+  color: #fff;
+  margin-top: 30px;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+thead {
+  background: linear-gradient(90deg, #ff9f43, #ff6b6b);
+  color: #fff;
+}
+th, td {
+  padding: 10px;
+  text-align: center;
+}
+tbody tr:nth-child(even) {
+  background: #fdf2e9;
+}
+
+/* الفوتر */
+footer {
+  margin-top: 30px;
+  text-align: center;
+  color: #fff;
+  font-size: 14px;
+  background: rgba(255, 159, 67, 0.8); /* لون خلفية برتقالي شفاف */
+  opacity: 0.9;
+}
+
+</style>
+</head>
+<body>
+
+<h1>🎮 ألعاب جانكن</h1>
+
+<div class="input-group">
+  <label>رقم الطاولة:</label>
+  <input type="number" id="tableNumber" placeholder="أدخل رقم الطاولة">
+</div>
+<div class="input-group">
+  <label>رقم الفاتورة:</label>
+  <input type="number" id="billNumber" placeholder="أدخل رقم الفاتورة">
+</div>
+<div class="input-group">
+  <label>اسم الموظف:</label>
+  <input type="text" id="employeeName" placeholder="أدخل اسم الموظف">
+</div>
+<div class="input-group">
+  <label>نوع اللعبة:</label>
+  <select id="gameType">
+    <option value="1">لعبة واحدة</option>
+    <option value="2">لعبتين وأكثر</option>
+  </select>
+</div>
+<div class="input-group">
+  <label>تاريخ اليوم:</label>
+  <input type="text" id="todayDate" readonly>
+</div>
+<div class="input-group">
+  <label>عدد ساعات اللعب:</label>
+  <input type="number" id="playHours" placeholder="أدخل عدد الساعات">
+</div>
+<div class="input-group">
+  <label>عدد اللاعبين:</label>
+  <input type="number" id="playerCount" placeholder="أدخل عدد اللاعبين">
+</div>
+
+<button onclick="addBill()">➕ أضف ساعة سعادة جديدة</button>
+<div id="billsContainer"></div>
+
+<h2>📒 سجل الفواتير</h2>
+<table id="recordTable">
+  <thead>
+    <tr>
+      <th>🧾 رقم الفاتورة</th>
+      <th>📌 رقم الطاولة</th>
+      <th>👥 اللاعبين</th>
+      <th>⏳ وقت البدء</th>
+      <th>⏱ المدة</th>
+      <th>🏁 النهاية</th>
+      <th>🎲 اللعبة</th>
+      <th>👤 الموظف</th>
+    </tr>
+  </thead>
+  <tbody id="recordBody"></tbody>
+</table>
+
+<button onclick="printRecord()" style="margin-top:10px; background:#df985b; color:white; padding:10px 20px; border:none; border-radius:5px; cursor:pointer;">🖨️ طباعة السجل</button>
+
+<script>
+function addBill() {
+  const tableNumber = document.getElementById('tableNumber').value;
+  const billNumber = document.getElementById('billNumber').value;
+  const playHours = parseInt(document.getElementById('playHours').value);
+  const playerCount = document.getElementById('playerCount').value;
+  const gameType = document.getElementById('gameType').value;
+  const employeeName = document.getElementById('employeeName').value;
+
+  if (!billNumber || !tableNumber || !playHours || !playerCount || !employeeName) {
+    alert("يرجى إدخال جميع البيانات");
+    return;
+  }
+
+  const startTime = new Date();
+  const endTime = new Date(startTime.getTime() + (playHours * 60 + 5) * 60 * 1000);
+  const startStr = startTime.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+  const endStr = endTime.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+  const billDiv = document.createElement('div');
+  billDiv.classList.add('bill');
+  billDiv.innerHTML = `
+    <strong>🧾 رقم الفاتورة:</strong> ${billNumber}<br>
+    <strong>📌 رقم الطاولة :</strong> ${tableNumber}<br>
+    <strong>👥 عدد اللاعبين:</strong> ${playerCount}<br>
+    <strong>⏳ وقت البدء:</strong> ${startStr}<br>
+    <strong>⏱ مدة اللعب:</strong> ${playHours} ساعة<br>
+    <strong>🏁 نهاية الوقت:</strong> ${endStr}<br>
+    <strong>🎲 نوع اللعبة:</strong> ${gameType === "1" ? "لعبة واحدة" : "لعبتين وأكثر"}<br>
+    <strong>👤 الموظف المسؤول:</strong> ${employeeName}<br>
+  `;
+
+  const moveBtn = document.createElement("button");
+  moveBtn.textContent = "📥 أنقل للسجل";
+  moveBtn.onclick = function() {
+    const recordBody = document.getElementById("recordBody");
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${billNumber}</td>
+      <td>${tableNumber}</td>
+      <td>${playerCount}</td>
+      <td>${startStr}</td>
+      <td>${playHours} ساعة</td>
+      <td>${endStr}</td>
+      <td>${gameType === "1" ? "لعبة واحدة" : "لعبتين وأكثر"}</td>
+      <td>${employeeName}</td>
+    `;
+    recordBody.appendChild(row);
+    billDiv.remove();
+  };
+  billDiv.appendChild(moveBtn);
+
+  document.getElementById('billsContainer').appendChild(billDiv);
+  document.getElementById('tableNumber').value = '';
+  document.getElementById('billNumber').value = '';
+  document.getElementById('playHours').value = '';
+  document.getElementById('playerCount').value = '';
+  document.getElementById('gameType').value = '1';
+  document.getElementById('employeeName').value = '';
+
+}
+document.getElementById('todayDate').value = new Date().toLocaleDateString('ar-SA');
+
+function printRecord() {
+    const recordTable = document.getElementById("recordTable").outerHTML;
+    const newWindow = window.open("", "", "width=900,height=600");
+    newWindow.document.write(`
+        <html>
+        <head>
+        <title>سجل الفواتير</title>
+        <style>
+            table { width:100%; border-collapse: collapse; }
+            th, td { border:1px solid #ccc; padding:8px; text-align:center; }
+            th { background:#E98936; color:white; }
+            body { font-family: 'Tajawal', sans-serif; padding:20px; }
+        </style>
+        </head>
+        <body>
+            <h2>📒 سجل الفواتير</h2>
+            ${recordTable}
+        </body>
+        </html>
+    `);
+    newWindow.document.close();
+    newWindow.focus();
+    newWindow.print();
+}
+</script>
+<footer>
+  &copy; Made By "Aminah" for janken - جميع الحقوق محفوظة
+</footer>
+</body>
+</html>
